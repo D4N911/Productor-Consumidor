@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package numbers;
+
+// Servicio para el sistema productor-consumidor
+service NumberService {
+    // El cliente solicita números para procesar
+    rpc GetNumbers(GetNumbersRequest) returns (GetNumbersResponse);
+    
+    // El cliente envía el resultado del procesamiento
+    rpc SubmitResult(SubmitResultRequest) returns (SubmitResultResponse);
+    
+    // El cliente puede consultar estadísticas
+    rpc GetStats(GetStatsRequest) returns (GetStatsResponse);
+}
+
+// Solicitud para obtener números
+message GetNumbersRequest {
+    string client_id = 1;  // Identificador único del cliente
+}
+
+// Respuesta con números para procesar
+message GetNumbersResponse {
+    repeated int32 numbers = 1;  // Tres números aleatorios
+    bool available = 2;          // Indica si hay números disponibles
+}
+
+// Solicitud para enviar resultado
+message SubmitResultRequest {
+    string client_id = 1;  // Identificador del cliente
+    int32 result = 2;      // Resultado del cálculo (suma de los tres números)
+    repeated int32 numbers = 3;  // Los números que se procesaron
+}
+
+// Respuesta al enviar resultado
+message SubmitResultResponse {
+    bool success = 1;
+    int64 total_results = 2;  // Total de resultados procesados hasta ahora
+    bool system_complete = 3;  // Indica si el sistema alcanzó 1 millón de resultados
+}
+
+// Solicitud de estadísticas
+message GetStatsRequest {
+}
+
+// Respuesta con estadísticas
+message GetStatsResponse {
+    int64 total_results = 1;
+    int64 total_clients = 2;
+    repeated ClientStats client_stats = 3;
+    bool system_complete = 4;
+}
+
+// Estadísticas de un cliente
+message ClientStats {
+    string client_id = 1;
+    int64 results_processed = 2;
+}
+
